@@ -8,12 +8,23 @@
 
   <h1>Cookie Clicker</h1>
   <p id="cookiecounter">Cookies: 0</p>
-  <button id=“cookiebutton”>Cookie</button>
-
+  <p id="clickcounter">Clicks: 0</p>
+  <button id="cookiebutton">Cookie</button>
+  <p>UPGRADES</p>
+  <button id="cookiebutton">Cookie</button>
   <script>
     let cookies = 0;
+    let clicks = 0;
+    let cookiesPerClick = 1;
     const cookieButton = document.getElementById("cookiebutton");
-    const counter = document.getElementById("cookiecounter");
+    const cookieCounter = document.getElementById("cookiecounter");
+    const clickCounter = document.getElementById("clickcounter");
+    cookieButton.addEventListener("click", function(){
+      clicks++;
+      cookies += cookiesPerClick;
+      cookieCounter.textContent = "Cookies: "+cookies;
+      clickCounter.textContent = "Clicks: "+cookies;
+    });
     console.log("chicken jockey");
   </script>
 
