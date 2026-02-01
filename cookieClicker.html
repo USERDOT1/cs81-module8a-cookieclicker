@@ -7,24 +7,70 @@
 <body style="font-family: sans-serif; text-align: center; padding-top: 60px; background-color: #eef;">
 
   <h1>Cookie Clicker</h1>
+  <p id="status">Status: </p>
   <p id="cookiecounter">Cookies: 0</p>
   <p id="clickcounter">Clicks: 0</p>
   <button id="cookiebutton">Cookie</button>
   <p>UPGRADES</p>
-  <button id="cookiebutton">Cookie</button>
+  <button id="upgradeonecost">CookiesPerClick C:10</button>
   <script>
     let cookies = 0;
     let clicks = 0;
     let cookiesPerClick = 1;
+
+    let upgradeonecost = 10;
+
     const cookieButton = document.getElementById("cookiebutton");
     const cookieCounter = document.getElementById("cookiecounter");
     const clickCounter = document.getElementById("clickcounter");
+    const upgradeOne = document.getElementById("upgradeonecost");
+    const statusBar = document.getElementById("status");
+
     cookieButton.addEventListener("click", function(){
       clicks++;
       cookies += cookiesPerClick;
       cookieCounter.textContent = "Cookies: "+cookies;
-      clickCounter.textContent = "Clicks: "+cookies;
+      clickCounter.textContent = "Clicks: "+clicks;
+      checkStatus();
     });
+    upgradeOne.addEventListener("click", function(){
+      if (cookies >= 10){
+        cookiesPerClick++;
+        cookies -= 10;
+        cookieCounter.textContent = "Cookies: "+cookies;
+        checkStatus();
+      }
+
+    });
+    function checkStatus(){
+      let status = "";
+
+      if (cookies < 10){
+        status = "low tier"
+      }
+      else if (cookies < 20){
+        status = "getting up there"
+      }
+      else if (cookies < 40){
+        status = "mid"
+      }
+      else if (cookies < 100){
+        status = "good"
+      }
+      else if (cookies < 500){
+        status = "cookie god"
+      }
+      else if (cookies < 2000){
+        status = "cookie good"
+      }
+      else if (cookies < 5000){
+        status = "win!"
+      }
+
+      statusBar.textContent = "Status: "+status;
+    }
+
+
     console.log("chicken jockey");
   </script>
 
